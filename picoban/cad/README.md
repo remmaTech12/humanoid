@@ -15,31 +15,9 @@
 
 ## 股関節と足首の共通サーボ受け
 
-[servo_block.stl](leg/servo_block.stl) を片脚なら2個、両脚なら4個印刷します。旧左足首の形状を採用し、後端は C2.0、前端は C1.6 です。STL は左足首の組立座標で、左右のミラー加工は不要です。股関節には足首の向きから機体の前後軸（X軸）まわりに180°回して取り付けます。旧足首用の印刷品はそのまま使えます。
+[servo_block.stl](leg/servo_block.stl) を両脚で4個印刷します。旧左足首の形状を採用し、後端は C2.0、前端は C1.6 です。STL は左足首の組立座標で、左右のミラー加工は不要です。股関節には足首の向きから機体の前後軸（X軸）まわりに180°回して取り付けます。旧足首用の印刷品はそのまま使えます。
 
-## 左脚の部品表
-
-|印刷用STL|部品|個数|
-|---|---|---:|
-|[left_hip.stl](leg/left_hip.stl)|股関節ヨーブリッジ|1|
-|[servo_block.stl](leg/servo_block.stl)|共通サーボ受け（股関節・足首に各1個）|2|
-|[left_hip_spacer.stl](leg/left_hip_spacer.stl)|股関節スペーサー|1|
-|[left_thigh.stl](leg/left_thigh.stl)|大腿リンク|1|
-|[left_shin_knee.stl](leg/left_shin_knee.stl)|すね・膝受け|1|
-|[left_ankle_spacer.stl](leg/left_ankle_spacer.stl)|足首スペーサー|1|
-|[left_foot.stl](leg/left_foot.stl)|足部|1|
-|[left_sole.stl](leg/left_sole.stl)|足裏|1|
-|[left_idle_horn.stl](leg/left_idle_horn.stl)|アイドルホーン|2|
-|[left_idle_cap.stl](leg/left_idle_cap.stl)|アイドルキャップ|2|
-|[horn_shim_2mm.stl](leg/horn_shim_2mm.stl)|ホーン用シム|6|
-|合計|11種類|19点|
-
-試験片は合計に含みません。シムは股・膝・足首のピッチ軸に各2枚を想定し、厚さは実測に合わせます。左右共通のシムも印刷対象です。
-
-### 別途用意するもの
-
-- XL330 × 6（股ヨー・ロール・ピッチ、膝ピッチ、足首ピッチ・ロール）。股ヨーの1台は胴体側に固定します。胴体へ取り付ける場合は [フレーム](body/frame.stl) も必要です。
-- 各軸の出力ホーン、固定ねじ、ケース取付ねじ、接続ケーブル。付属品を確認してください。ねじ長・本数、ケーブル長と配線経路は未確定です。
+## 組立時の注意点
 
 寸法は mm。機体の座標は X が前、Y が左、Z が上。STL は組立時の座標を含むため、スライサーでは個別オブジェクトとして読み込み、ベッドに接地・整列してください。アイドル部品は配布元のローカル座標です。
 
