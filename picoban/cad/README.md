@@ -4,7 +4,7 @@
 
 ![斜め前・正面・右側面](assembly.png)
 
-[左脚の嵌合試験片](leg/tests/left_hip_fit_8mm.stl)を先に試せます。左右はロボット自身から見た向きです。正面から見て向かって右が `left_` です。
+[共通サーボ受けの嵌合試験片](leg/tests/servo_block_fit_8mm.stl)を先に試せます。左右はロボット自身から見た向きです。正面から見て向かって右が `left_` です。
 
 |フォルダ|内容|
 |---|---|
@@ -13,23 +13,26 @@
 |[arm](arm/)|左右の肩、上腕、前腕。肩は上下の張り出しを除去済み|
 |[leg](leg/)|左右の股関節から足裏まで。試験片は tests に分離|
 
+## 股関節と足首の共通サーボ受け
+
+[servo_block.stl](leg/servo_block.stl) を片脚なら2個、両脚なら4個印刷します。旧左足首の形状を採用し、後端は C2.0、前端は C1.6 です。STL は左足首の組立座標で、左右のミラー加工は不要です。股関節には足首の向きから機体の前後軸（X軸）まわりに180°回して取り付けます。旧足首用の印刷品はそのまま使えます。
+
 ## 左脚の部品表
 
 |印刷用STL|部品|個数|
 |---|---|---:|
 |[left_hip.stl](leg/left_hip.stl)|股関節ヨーブリッジ|1|
-|[left_hip_block.stl](leg/left_hip_block.stl)|股関節サーボ受け|1|
+|[servo_block.stl](leg/servo_block.stl)|共通サーボ受け（股関節・足首に各1個）|2|
 |[left_hip_spacer.stl](leg/left_hip_spacer.stl)|股関節スペーサー|1|
 |[left_thigh.stl](leg/left_thigh.stl)|大腿リンク|1|
 |[left_shin_knee.stl](leg/left_shin_knee.stl)|すね・膝受け|1|
-|[left_ankle_block.stl](leg/left_ankle_block.stl)|足首サーボ受け|1|
 |[left_ankle_spacer.stl](leg/left_ankle_spacer.stl)|足首スペーサー|1|
 |[left_foot.stl](leg/left_foot.stl)|足部|1|
 |[left_sole.stl](leg/left_sole.stl)|足裏|1|
 |[left_idle_horn.stl](leg/left_idle_horn.stl)|アイドルホーン|2|
 |[left_idle_cap.stl](leg/left_idle_cap.stl)|アイドルキャップ|2|
 |[horn_shim_2mm.stl](leg/horn_shim_2mm.stl)|ホーン用シム|6|
-|合計|12種類|19点|
+|合計|11種類|19点|
 
 試験片は合計に含みません。シムは股・膝・足首のピッチ軸に各2枚を想定し、厚さは実測に合わせます。左右共通のシムも印刷対象です。
 
