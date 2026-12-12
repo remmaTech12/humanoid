@@ -17,4 +17,4 @@ XL330 は肩と肘に片側3個、脚に片側6個（胴体内の股ヨーを含
 
 ## 出典と利用条件
 
-[Microban](https://github.com/Rhoban/microban) © 2026 Marc Duclusaud を基に、中空頭部、胴体・扉、肩、短縮リンク、足裏、サーボ受けと嵌合寸法を変更しました。アイドルホーンとキャップは [配布元のSTL](https://github.com/Rhoban/microban/tree/d0a128d180ecfce69eaaf31b295a0fce31280bfd/cad/stl) を左右別にリネームしています。cad/ の造形データ・図は [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) で配布します。[原作者のライセンス](https://github.com/Rhoban/microban/blob/main/LICENSE)
+[Microban](https://github.com/Rhoban/microban) © 2026 Marc Duclusaud を基に、中空頭部、胴体・扉、肩、短縮リンク、足裏、サーボ受けと嵌合寸法を変更しました。アイドルホーンとキャップは [配布元のSTL](https://github.com/Rhoban/microban/tree/d0a128d180ecfce69eaaf31b295a0fce31280bfd/cad/stl) を左右別にリネームしています。`picoban/cad/` の造形データ・図は [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) で配布します。[原作者のライセンス](https://github.com/Rhoban/microban/blob/main/LICENSE)
