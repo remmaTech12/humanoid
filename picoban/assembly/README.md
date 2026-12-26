@@ -2,7 +2,7 @@
 
 **[図解マニュアル（PDF・37ページ）](Picoban_Assembly.pdf)**　｜　[基板固定](Picoban_Assembly.pdf#page=20)　｜　[股ヨーのねじ図](Picoban_Assembly.pdf#page=21)　｜　[工具の向き](Picoban_Assembly.pdf#page=31)　｜　[ねじ一覧](Picoban_Assembly.pdf#page=32)　｜　[配線](Picoban_Assembly.pdf#page=34)
 
-35 mm幅・M2通し穴φ2.2 mm・すね接線版の仮組み用です。別体シムと追加の底板は使いません。[胴体の印刷用STL](cad/frame.stl)はこのガイド用です。リポジトリの旧39 mm版CADとは部品・寸法が異なります。
+35 mm幅・M2通し穴φ2.2 mm・すね接線版の仮組み用です。別体シムと追加の底板は使いません。胴体の印刷には[PR #7 のSTL](https://github.com/remmaTech12/humanoid/tree/2872b13dc0f0cb666ef6dea0126ceeb861210729/picoban/cad/body)を使います。リポジトリの旧39 mm版CADとは部品・寸法が異なります。
 
 **先に空のブラケットを取り付けます。** 股ヨーはブリッジ内側から上へ片脚4本。脚を先に組むと、直立時に座面から約8.9 mmで工具の中心線がサーボに当たります。肩も工程19で基部を固定してから工程20で腕を入れます。
 
@@ -223,7 +223,7 @@ XL330 × 2 / hip_spacer × 1
 
 ### [14　股ヨーサーボを底面から固定する（p.18）](Picoban_Assembly.pdf#page=18)
 
-[frame.stl](cad/frame.stl) × 1 / XL330 × 2 / 低頭 M2×8 × 8（試着候補）
+[frame.stl](https://github.com/remmaTech12/humanoid/blob/2872b13dc0f0cb666ef6dea0126ceeb861210729/picoban/cad/body/frame.stl) × 1 / XL330 × 2 / 低頭 M2×8 × 8（試着候補）
 
 1. [工程22の配線図](Picoban_Assembly.pdf#page=27) を先に確認。機器を入れる前にプラグを通す。
 2. 軸を下に向け、背面の中央寄りから1個ずつ入れる。左右に寄せてから下ろす。軸間は56 mm。
@@ -241,7 +241,7 @@ XL330 × 2 / hip_spacer × 1
 
 ### [15B　基板を縦に取り付ける（p.20）](Picoban_Assembly.pdf#page=20)
 
-[左レール](cad/left_pcb_rail.stl)・[右レール](cad/right_pcb_rail.stl)・[電池受け](cad/battery_cradle.stl) 各1個、低頭M2×16とM2ナット各4個。背面扉と上下のピンも [同じ版](cad/) を使う。
+[左レール](https://github.com/remmaTech12/humanoid/blob/2872b13dc0f0cb666ef6dea0126ceeb861210729/picoban/cad/body/left_pcb_rail.stl)・[右レール](https://github.com/remmaTech12/humanoid/blob/2872b13dc0f0cb666ef6dea0126ceeb861210729/picoban/cad/body/right_pcb_rail.stl)・[電池受け](https://github.com/remmaTech12/humanoid/blob/2872b13dc0f0cb666ef6dea0126ceeb861210729/picoban/cad/body/battery_cradle.stl) 各1個、低頭M2×16とM2ナット各4個。背面扉と上下のピンも [同じ版](https://github.com/remmaTech12/humanoid/tree/2872b13dc0f0cb666ef6dea0126ceeb861210729/picoban/cad/body) を使う。
 
 1. 電池を外し、腕を付ける前に作業する。配線を先に通し、電池受けを背面から入れて5 mm下ろす。
 2. 溝を内側に向け、取付穴のない52 × 55 mm基板の両端にはめる。左右各2か所にナット（二面幅4 mm、厚さ1.6 mm）を入れる。
