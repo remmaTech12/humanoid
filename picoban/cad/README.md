@@ -1,5 +1,7 @@
 # Picoban 試作部品
 
+[全身組み立てガイド（PDF・39ページ）](../assembly/Picoban_Assembly.pdf)
+
 [全体モデル（GLB）](picoban.glb)　直立時の全高273.2 mm、全幅166 mm、奥行82.8 mm。
 
 ![斜め前・正面・右側面](assembly.png)
