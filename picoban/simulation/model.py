@@ -109,7 +109,7 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=42):
     box(torso, [10, 0, 80], [16, 24, 24], 8, color=BLACK)
     box(torso, [18, 0, 80], [1, 18, 18], 0, color=".02 .42 .62 1")
     box(torso, [-2.8, 0, 49], [1.6, 30, 90], 30)
-    box(torso, [24.5, 0, 31.9], [15, 25, 42], battery_g, name="battery")
+    box(torso, [24.7, 0, 29.9], [15, 25, 45], battery_g, name="battery")
     box(torso, [-38, 0, 29], [30, 18, 27], 15, color=BLACK)
     # Outer lip at X=-56.5. A ring of capsules leaves the switch opening empty.
     angles = np.linspace(0, 2 * np.pi, 17)
@@ -200,6 +200,8 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=42):
         elbow = joint(upper, side + "_elbow", arm_id + 2, [2, y, -10.5], "y", (-80, 45))
         box(elbow, [2, y, -35], [17, 31, 47], 10, 16, 14)
         box(elbow, [2, y, -61], [18, 21, 10], 4, 16, 14, name=side + "_hand")
+        # Inner pad for holding the pylon. The rear half clears the thigh.
+        box(elbow, [-1.8, s * 52, -61], [8.4, 20, 10], 4, 16, 14, name=side + "_pad")
         mesh(elbow, "arm/forearm", shift, arm_quat)
 
     # XML actuator ranges are radians even though compiler joint ranges are degrees.
