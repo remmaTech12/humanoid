@@ -1,6 +1,6 @@
 # Picoban　胴体奥行92 mm
 
-[全身3D](picoban.glb) · [胴体・顔の造形データ](body/README.md) · [4部品の組立STEP](body/Body_Assembly.step)
+[全身3D](picoban.glb) · [胴体・顔の造形データ](body/README.md) · [4部品の組立STEP](body/body_assembly.step)
 
 部品数、ねじの本数と位置、サーボID、配線、組立手順、三面図は [全身組み立てガイド（PDF）](https://github.com/remmaTech12/humanoid/blob/main/picoban/assembly/Picoban_Assembly.pdf) を参照してください。
 
@@ -8,7 +8,7 @@
 
 | 部位 | 造形データ |
 |---|---|
-| 胴体・顔 | [body](body/) の Frame、FaceGuard、RD1Guard、BatteryDoor を各1個 |
+| 胴体・顔 | [body](body/) の frame、face_guard、rd1_guard、battery_door を各1個 |
 | 腕 | [arm](arm/) の shoulder、upper_arm、forearm を各2個（左右共通） |
 | 脚 | [leg](leg/) の foot、shin_knee、thigh、hip を各2個、servo_block と servo_spacer を各4個（すべて左右共通） |
 | 受動側 | [leg](leg/) の idle_horn、idle_cap は腕の分を含め各14個 |

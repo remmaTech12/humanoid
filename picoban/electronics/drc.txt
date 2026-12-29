@@ -1,4 +1,4 @@
-** Drc report for Picoban.kicad_pcb **
+** Drc report for picoban.kicad_pcb **
 ** Created on 2026-12-29T16:57:04 **
 ** Report includes: Errors, Warnings **
 

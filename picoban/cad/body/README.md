@@ -1,6 +1,6 @@
 # 胴体と顔の組み立て
 
-[全身GLB](../picoban.glb) · [組立STEP](Body_Assembly.step) · [RD1寸法図](https://www.switchcomp.com/switches-docs/rocker-switch/RD1-1A-DC-1-B.pdf) · [全身部品一覧](../README.md)
+[全身GLB](../picoban.glb) · [組立STEP](body_assembly.step) · [RD1寸法図](https://www.switchcomp.com/switches-docs/rocker-switch/RD1-1A-DC-1-B.pdf) · [全身部品一覧](../README.md)
 
 組立手順とねじの種類・本数は [全身組み立てガイド（PDF）](https://github.com/remmaTech12/humanoid/blob/main/picoban/assembly/Picoban_Assembly.pdf) の5・6ページと19～32ページを参照してください。電池・USBを外した状態で作業します。
 
@@ -8,10 +8,10 @@
 
 | 部品 | STL |
 |---|---|
-| フレーム | [Frame](Frame.stl) |
-| 顔 | [FaceGuard](FaceGuard.stl) |
-| 背面 | [RD1Guard](RD1Guard.stl) |
-| 腹部 | [BatteryDoor](BatteryDoor.stl) |
+| フレーム | [frame](frame.stl) |
+| 顔 | [face_guard](face_guard.stl) |
+| 背面 | [rd1_guard](rd1_guard.stl) |
+| 腹部 | [battery_door](battery_door.stl) |
 
 各1個。単位はmm。顔ガードの左右内面には上部基板固定部を避ける深さ0.6の逃げがあります。設計隙間は0.2です。
 
