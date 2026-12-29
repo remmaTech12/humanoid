@@ -13,6 +13,8 @@
 | 脚 | [leg](leg/) の foot、shin_knee、thigh、hip を各2個、servo_block と servo_spacer を各4個（すべて左右共通） |
 | 受動側 | [leg](leg/) の idle_horn、idle_cap は腕の分を含め各14個 |
 
+[全身3D](picoban.glb) は、3Dプリント部品、サーボ18台、ねじ、AtomS3R、最新の基板と実装部品、電池、主電源スイッチ、電池まわりの電線、サーボ用ケーブル18本を含みます。基板の部品は `smd_R4` のように部品番号、ケーブルは `cable_hip_pitch_to_knee_120mm_L` のように両端と長さを名前にしています。ケーブルは直立姿勢で部品を避けた一例で、動作中の引っ掛かりは未確認です。
+
 [縦長基板](../electronics/README.md)は配置検討用です。基板の製造と通電はできません。
 
 ## 受動ホーンとキャップ
