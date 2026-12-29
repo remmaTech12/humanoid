@@ -87,24 +87,35 @@ def vertices(obj):
 
 cell=b(24.5,0,31.9,15,25,42,.9)
 plug=b(15.4,0,4.6,18.2,10.5,7.5,.6)
-parts={'Frame':body,'BatteryDoor':door,'RD1Guard':cap}
+face=front(3,0,79,36,35.4,36,3).cut(b(0,0,78,35,31.8,34)).cut(front(20,0,80,10,20,20,2))
+face=face.cut(b(-14.9,0,79,14,42,42))
+for sign in (-1,1):
+ # Clear the two upper PCB bosses by 0.2 mm on each side.
+ face=face.cut(b(-5.8,15.5*sign,91,5.2,2,6.2))
+ face=face.cut(across(-6,20*sign,82,1.1,8*sign))
+parts={'FaceGuard':face,'Frame':body,'BatteryDoor':door,'RD1Guard':cap}
 R={'RD1':flip(case),'rocker':flip(rocker(1)),'nut':flip(nut),'thread':flip(neck),'bladeA':flip(tabs[0]),'bladeB':flip(tabs[1]),'battery':cell,'plug':plug}
 space={'terminalA':flip(keep[0]),'terminalB':flip(keep[1])}
 if __name__=='__main__':
  from itertools import combinations,product
  from scipy.spatial import ConvexHull
+ assembly=cq.Assembly(name='R97')
  for n,obj in parts.items():
+  assembly.add(obj,name=n,color=cq.Color(0.68,0.76,0.81))
   print(n,obj.val().isValid(),len(obj.solids().vals()),round(obj.val().Volume()/1000,2),flush=True)
   assert obj.val().isValid() and len(obj.solids().vals())==1
   obj.val().exportStep(str(D/(n+'.step')))
   obj.val().exportStl(str(D/(n+'.stl')),tolerance=.02,angularTolerance=.14)
   L.append(mesh(n,obj,'adc2cf'))
+ assembly.export(str(D/'R97_Assembly.step'))
  for k,obj in R.items():
   color={'RD1':'252d34','rocker':'151a21','battery':'344961','plug':'ed9331','nut':'76899b','thread':'334455'}.get(k,'dca341')
   L.append(mesh(k,obj,color))
  pickle.dump(L,open(D/'geometry.tmp','wb'))
  for (na,a),(nb,o) in combinations(parts.items(),2):
-  print(na,nb,round(overlap(a,o),6),flush=True)
+  volume=overlap(a,o)
+  print(na,nb,volume,flush=True)
+  assert volume<1e-6
  for name,o in {**R,**space,'rockerOff':flip(rocker(-1))}.items():
   for n,obj in parts.items():
    v=overlap(obj,o)
