@@ -12,7 +12,7 @@ def front(x,y,z,l,w,h,r):return b(x,y,z,l,w,h).edges("|X").fillet(r) if r else b
 def mesh(k,obj,c):
  a,f=obj.val().tessellate(.03,.13);return k,np.array([v.toTuple()for v in a]),np.array(f,'i'),c
 body=b(-1,0,-1,54,35.4,2)
-# R96 front battery bay. Cable exit below wall and at the front of the ledge.
+# Front battery bay. Cable exit below wall and at the front of the ledge.
 body=body.union(b(23.5,0,57.25,5,35.4,7.5)).union(b(18.5,0,60,10,35.4,2)).union(b(-18.1,0,60,19.8,35.4,2))
 body=body.union(b(15.4,0,34.75,1.6,32.4,48.5)).union(b(20.3,0,9.8,11.4,32.4,1.6))
 L=[]
@@ -99,14 +99,14 @@ space={'terminalA':flip(keep[0]),'terminalB':flip(keep[1])}
 if __name__=='__main__':
  from itertools import combinations,product
  from scipy.spatial import ConvexHull
- assembly=cq.Assembly(name='R97')
+ assembly=cq.Assembly(name='Body')
  for n,obj in parts.items():
   assembly.add(obj,name=n,color=cq.Color(0.68,0.76,0.81))
   print(n,obj.val().isValid(),len(obj.solids().vals()),round(obj.val().Volume()/1000,2),flush=True)
   assert obj.val().isValid() and len(obj.solids().vals())==1
   obj.val().exportStl(str(D/(n+'.stl')),tolerance=.02,angularTolerance=.14)
   L.append(mesh(n,obj,'adc2cf'))
- assembly.export(str(D/'R97_Assembly.step'))
+ assembly.export(str(D/'Body_Assembly.step'))
  for k,obj in R.items():
   color={'RD1':'252d34','rocker':'151a21','battery':'344961','plug':'ed9331','nut':'76899b','thread':'334455'}.get(k,'dca341')
   L.append(mesh(k,obj,color))
