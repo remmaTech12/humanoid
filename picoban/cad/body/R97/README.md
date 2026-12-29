@@ -6,12 +6,12 @@
 
 右のR97が採用形状です。胴体は前端X=35.5、後端X=−56.5で奥行92 mm。STEPは下表の4部品、GLBは電子部品と配線の配置を含む全身です。
 
-| 部品 | STL | STEP | 仮止めねじの候補 |
-|---|---|---|---|
-| フレーム | [Frame](Frame.stl) | [Frame](Frame.step) | 肩・股ヨーに低頭M2×5を各8本、基板にM2×6を4本 |
-| 顔 | [FaceGuard](FaceGuard.stl) | [FaceGuard](FaceGuard.step) | 低頭M2×5を左右各1本 |
-| 背面 | [RD1Guard](RD1Guard.stl) | [RD1Guard](RD1Guard.step) | M2×6を4本 |
-| 腹部 | [BatteryDoor](BatteryDoor.stl) | [BatteryDoor](BatteryDoor.step) | M2×8を4本 |
+| 部品 | STL | 仮止めねじの候補 |
+|---|---|---|
+| フレーム | [Frame](Frame.stl) | 肩・股ヨーに低頭M2×5を各8本、基板にM2×6を4本 |
+| 顔 | [FaceGuard](FaceGuard.stl) | 低頭M2×5を左右各1本 |
+| 背面 | [RD1Guard](RD1Guard.stl) | M2×6を4本 |
+| 腹部 | [BatteryDoor](BatteryDoor.stl) | M2×8を4本 |
 
 各1個。単位はmm。電池・USBを外した状態で作業します。肩は側面、股ヨーは底面から固定します。片側2本のサーボ線を側壁の共通穴に通し、縦長基板のATOMを正面上部に合わせます。顔ガードの左右内面には上部基板固定部を避ける深さ0.6の逃げがあります。設計隙間は0.2です。
 

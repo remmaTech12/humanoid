@@ -1,6 +1,6 @@
 import cadquery as cq,numpy as np,pickle,os
 from pathlib import Path
-D=Path('R95');D.mkdir(exist_ok=True)
+D=Path(__file__).resolve().parent
 def b(x,y,z,l,w,h,r=0):
  a=cq.Workplane().box(l,w,h)
  if r:a=a.edges('|Z').fillet(r)
@@ -55,11 +55,11 @@ for s in [-1,1]:
  support=support.union(b(-5.8,13.1*s,91,4.4,6.4,5.6).cut(rod(-9,12*s,91,.85,7)))
  support=support.union(b(-11.5,16.9*s,61,6,1.6,8))
 body=body.union(support)
-for k,obj,c in [('Frame',body,'adc2cf'),('Door',door,'659fae')]:
- print(k,len(obj.solids().vals()),obj.val().isValid(),obj.val().Volume(),flush=True)
- assert len(obj.solids().vals())==1 and obj.val().isValid()
- obj.val().exportStep(str(D/(k+'.step')))
- obj.val().exportStl(str(D/(k+'.stl')),tolerance=.02,angularTolerance=.09)
- L.append(mesh(k,obj,c))
-print('overlap door',body.intersect(door).val().Volume() if body.intersect(door).solids().vals() else 0,flush=True)
-pickle.dump(L,open('r95parts','wb'))
+if __name__=='__main__':
+ for k,obj,c in [('Frame',body,'adc2cf'),('Door',door,'659fae')]:
+  print(k,len(obj.solids().vals()),obj.val().isValid(),obj.val().Volume(),flush=True)
+  assert len(obj.solids().vals())==1 and obj.val().isValid()
+  obj.val().exportStl(str(D/(k+'.stl')),tolerance=.02,angularTolerance=.09)
+  L.append(mesh(k,obj,c))
+ print('overlap door',body.intersect(door).val().Volume() if body.intersect(door).solids().vals() else 0,flush=True)
+ pickle.dump(L,open('r95parts','wb'))

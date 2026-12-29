@@ -96,7 +96,6 @@ if __name__=='__main__':
  for n,obj in parts.items():
   print(n,obj.val().isValid(),len(obj.solids().vals()),round(obj.val().Volume()/1000,2),flush=True)
   assert obj.val().isValid() and len(obj.solids().vals())==1
-  obj.val().exportStep(str(D/(n+'.step')))
   obj.val().exportStl(str(D/(n+'.stl')),tolerance=.02,angularTolerance=.14)
   L.append(mesh(n,obj,'adc2cf'))
  for k,obj in R.items():

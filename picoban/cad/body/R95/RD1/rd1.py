@@ -1,4 +1,4 @@
-"""Run in this directory with Frame.step from the adjacent R95 directory."""
+"""Run in this directory with the adjacent R95 model."""
 from pathlib import Path
 import cadquery as cq
 import numpy as np
@@ -35,7 +35,9 @@ def overlap(a,b):
 def vertices(obj):
  return np.array([v.toTuple() for v in obj.val().tessellate(.02,.08)[0]])
 if __name__=='__main__':
- frame=cq.importers.importStep('Frame.step' if Path('Frame.step').exists() else '../Frame.step')
+ import sys
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+ from r95 import body as frame
  assert panel.val().isValid() and len(panel.solids().vals())==1
  for part in [frame,case,neck,nut,*tabs,*keep,rocker(1),rocker(-1)]:
   assert overlap(panel,part)<1e-5
@@ -49,7 +51,6 @@ if __name__=='__main__':
  r=-(pts@K[:,:3].T+K[:,3]).max(0)
  print('Rigid-plane min clearance to assumed envelope (mm)',min(r))
  assert min(r)>0
- panel.val().exportStep('Belly_RD1.step')
  panel.val().exportStl('Belly_RD1.stl',tolerance=.01,angularTolerance=.14)
  ass=cq.Assembly()
  for n,o,c in [('Panel',panel,'lightgray'),('Case',case,'black'),('Nut',nut,'gray'),('M12',neck,'black'),('Rocker',rocker(1),'black'),('Tab_A',tabs[0],'gold'),('Tab_B',tabs[1],'gold'),('Space_A',keep[0],'tomato'),('Space_B',keep[1],'orange')]:
