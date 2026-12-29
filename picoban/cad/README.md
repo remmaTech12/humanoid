@@ -1,6 +1,6 @@
 # Picoban　胴体奥行92 mm
 
-[全身3D](picoban.glb) · [胴体・顔の造形データ](body/README.md) · [4部品の組立STEP](body/body_assembly.step)
+[全身3D](picoban.glb) · [胴体・顔の造形データ](body/README.md) · [胴体・顔の組立3D](body/body_assembly.glb)
 
 部品数、ねじの本数と位置、サーボID、配線、組立手順、三面図は [全身組み立てガイド（PDF）](https://github.com/remmaTech12/humanoid/blob/main/picoban/assembly/Picoban_Assembly.pdf) を参照してください。
 

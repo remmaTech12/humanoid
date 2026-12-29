@@ -1,4 +1,4 @@
-import cadquery as cq,numpy as np,pickle,os
+import cadquery as cq,numpy as np,pickle,os,json,struct
 from pathlib import Path
 D=Path(__file__).resolve().parent
 def b(x,y,z,l,w,h,r=0):
@@ -11,6 +11,18 @@ def across(x,y,z,r,h):return cq.Workplane('XZ',origin=(x,y,z)).circle(r).extrude
 def front(x,y,z,l,w,h,r):return b(x,y,z,l,w,h).edges("|X").fillet(r) if r else b(x,y,z,l,w,h)
 def mesh(k,obj,c):
  a,f=obj.val().tessellate(.03,.13);return k,np.array([v.toTuple()for v in a]),np.array(f,'i'),c
+def export_glb(assembly,path):
+ # CadQuery writes raw mm. Match picoban.glb: metres, Y up, robot front on +Z.
+ assembly.export(str(path),tolerance=.02,angularTolerance=.14)
+ data=path.read_bytes()
+ n=struct.unpack_from('<I',data,12)[0]
+ doc=json.loads(data[20:20+n])
+ for i in doc['scenes'][doc.get('scene',0)]['nodes']:
+  doc['nodes'][i].update(rotation=[-.5,-.5,-.5,.5],scale=[.001]*3)
+ text=json.dumps(doc,separators=(',',':')).encode()
+ text+=b' '*(-len(text)%4)
+ rest=data[20+n:]
+ path.write_bytes(struct.pack('<4sII',b'glTF',2,20+len(text)+len(rest))+struct.pack('<I4s',len(text),b'JSON')+text+rest)
 body=b(-1,0,-1,54,35.4,2)
 # Front battery bay. Cable exit below wall and at the front of the ledge.
 body=body.union(b(23.5,0,57.25,5,35.4,7.5)).union(b(18.5,0,60,10,35.4,2)).union(b(-18.1,0,60,19.8,35.4,2))
@@ -106,7 +118,7 @@ if __name__=='__main__':
   assert obj.val().isValid() and len(obj.solids().vals())==1
   obj.val().exportStl(str(D/(n+'.stl')),tolerance=.02,angularTolerance=.14)
   L.append(mesh(n,obj,'adc2cf'))
- assembly.export(str(D/'body_assembly.step'))
+ export_glb(assembly,D/'body_assembly.glb')
  for k,obj in R.items():
   color={'RD1':'252d34','rocker':'151a21','battery':'344961','plug':'ed9331','nut':'76899b','thread':'334455'}.get(k,'dca341')
   L.append(mesh(k,obj,color))

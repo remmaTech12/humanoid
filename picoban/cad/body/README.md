@@ -1,10 +1,10 @@
 # 胴体と顔の組み立て
 
-[全身GLB](../picoban.glb) · [組立STEP](body_assembly.step) · [RD1寸法図](https://www.switchcomp.com/switches-docs/rocker-switch/RD1-1A-DC-1-B.pdf) · [全身部品一覧](../README.md)
+[胴体・顔の組立GLB](body_assembly.glb) · [全身GLB](../picoban.glb) · [RD1寸法図](https://www.switchcomp.com/switches-docs/rocker-switch/RD1-1A-DC-1-B.pdf) · [全身部品一覧](../README.md)
 
 組立手順とねじの種類・本数は [全身組み立てガイド（PDF）](https://github.com/remmaTech12/humanoid/blob/main/picoban/assembly/Picoban_Assembly.pdf) の5・6ページと19～32ページを参照してください。電池・USBを外した状態で作業します。
 
-胴体は前端X=35.5、後端X=−56.5で奥行92 mm。STEPは下表の4部品、GLBは電子部品と配線の配置を含む全身です。
+胴体は前端X=35.5、後端X=−56.5で奥行92 mm。組立GLBは下表の4部品、全身GLBは電子部品と配線の配置を含む全身です。
 
 | 部品 | STL |
 |---|---|
@@ -19,7 +19,7 @@
 
 ## 検証範囲
 
-- CadQuery・NumPy・SciPyで python body.py を実行すると造形4部品と組立STEPを生成します。4部品間の6組の交差体積は0。バッテリ単体の前方取り出しはフレームに対し0～50 mmを5 mm刻みで確認しました。
+- CadQuery・NumPy・SciPyで python body.py を実行すると造形4部品と組立GLBを生成します。4部品間の6組の交差体積は0。バッテリ単体の前方取り出しはフレームに対し0～50 mmを5 mm刻みで確認しました。
 - 金属端子の先端から基板まで6.2 mm。絶縁付き端子の仮の占有範囲12×9×5 mmでは残り1.9 mmです。圧着端子は未選定。配線の曲げ、電池保持、ねじの適合、基板の挿入経路、操作性、起き上がりは実物未確認です。[縦長基板](../../electronics/README.md)は未配線箇所があり、製造・通電不可です。
 
 Microban © 2026 Marc Duclusaud / Picoban adaptation / CC BY-NC-SA 4.0
