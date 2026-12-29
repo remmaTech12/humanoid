@@ -1,0 +1,10 @@
+services:
+  sim:
+    environment:
+      DISPLAY: "${DISPLAY:?X11 or XWayland required}"
+      XAUTHORITY: /tmp/picoban.xauth
+      MUJOCO_GL: glfw
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - "${PICOBAN_AUTH:?use viewer.sh}:/tmp/picoban.xauth:ro"
