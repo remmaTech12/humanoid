@@ -1,0 +1,10 @@
+services:
+  sim:
+    build: .
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      HOME: /tmp
+    volumes:
+      - .:/work/simulation:ro
+      - ../cad:/work/cad:ro
+      - ./out:/work/simulation/out:rw
