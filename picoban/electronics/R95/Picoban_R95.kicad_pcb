@@ -452,7 +452,7 @@
 				)
 			)
 		)
-		(property "Value" "MOCK CONTACT ONLY"
+		(property "Value" "RD1 LEAD A - FUSED_IN"
 			(at 0 2.78 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1666,7 +1666,7 @@
 				)
 			)
 		)
-		(property "Value" "MOCK CONTACT ONLY"
+		(property "Value" "RD1 LEAD B - Q1"
 			(at 0 2.78 0)
 			(layer "F.Fab")
 			(hide yes)
