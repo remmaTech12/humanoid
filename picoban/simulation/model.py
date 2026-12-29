@@ -199,9 +199,8 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=42):
         mesh(upper, "arm/upper_arm", shift, arm_quat)
         elbow = joint(upper, side + "_elbow", arm_id + 2, [2, y, -10.5], "y", (-80, 45))
         box(elbow, [2, y, -35], [17, 31, 47], 10, 16, 14)
-        box(elbow, [2, y, -61], [18, 21, 10], 4, 16, 14, name=side + "_hand")
-        # Inner pad for holding the pylon. The rear half clears the thigh.
-        box(elbow, [-1.8, s * 52, -61], [8.4, 20, 10], 4, 16, 14, name=side + "_pad")
+        # The tip leans inward to hold the pylon.
+        box(elbow, [2, s * 53.5, -86], [16, 14, 10], 6, 16, 14, name=side + "_hand")
         mesh(elbow, "arm/forearm", shift, arm_quat)
 
     # XML actuator ranges are radians even though compiler joint ranges are degrees.

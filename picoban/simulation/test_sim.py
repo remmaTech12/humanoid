@@ -46,6 +46,11 @@ class TestPicoban(unittest.TestCase):
     def test_walk(self):
         self.assertTrue(simulate(self.m, "walk")["success"])
 
+    def test_get_up(self):
+        for action in ("front", "back"):
+            with self.subTest(action):
+                self.assertTrue(simulate(self.m, action)["success"])
+
     def test_fallen(self):
         for action in ("front", "back"):
             d = initial(self.m, action)
