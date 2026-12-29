@@ -1,6 +1,6 @@
 # Picoban R97 · MuJoCo
 
-[胴体奥行92 mmのR97](../cad/body/R97/) を、床に固定しない18軸モデルで動かします。Ubuntu 24.04、Docker Engine、Compose v2を想定しています。CPUとMesaのソフトウェア描画で実行でき、NVIDIA GPUは不要です。シミュレーション専用で、実機には接続しません。
+[胴体奥行92 mmのR97](../cad/body/) を、床に固定しない18軸モデルで動かします。Ubuntu 24.04、Docker Engine、Compose v2を想定しています。CPUとMesaのソフトウェア描画で実行でき、NVIDIA GPUは不要です。シミュレーション専用で、実機には接続しません。
 
 ## 最初の実行
 
