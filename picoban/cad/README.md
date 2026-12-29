@@ -13,7 +13,7 @@ R97を組み立て基準とします。腹部にバッテリ、背面に全周�
 | 脚 | [leg](leg/) の左右の foot、shin_knee、thigh、hip を各1個、共通の servo_block と servo_spacer を各4個 |
 | 受動側 | [leg](leg/) の idle_horn、idle_cap は腕の分を含め各14個 |
 
-旧版の head フォルダ、body 直下の frame と Chest、R95・R96の外装は使用しません。R95の縦長基板は配置検討に使用しています。基板の製造と通電はできません。
+[縦長基板](../electronics/README.md)は配置検討用です。基板の製造と通電はできません。
 
 ## 受動ホーンとキャップ
 
