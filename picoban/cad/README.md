@@ -1,3 +1,11 @@
+## [R95 胴体・電源配置の試作](body/R95/README.md)
+
+[フレーム STL](body/R95/Frame.stl) · [電池ドア STL](body/R95/Door.stl) · [KiCad 配置案](../electronics/R95/Picoban_R95.kicad_pcb)
+
+R95 は顔に ATOM を置く別構成です。下記の Rev B と部品を混用しないでください。
+
+---
+
 # Picoban 試作部品
 
 [全身GLB](picoban.glb)　直立時の全高251.2 mm、全幅167.4 mm、奥行72.5 mm。

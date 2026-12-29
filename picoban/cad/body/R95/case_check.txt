@@ -1,0 +1,16 @@
+Frame 1 True 35622.24318391981
+Door 1 True 4427.16194972502
+overlap door 0
+Frame 23236 edges Counter({2: 34854}) extents [55.8 92.8 99. ]
+Door 2268 edges Counter({2: 3402}) extents [ 2.  35.4 63. ]
+shoulder rear slide 0
+shoulder seat 0
+hip slide 0
+hip seat 0
+shoulder rear slide 0
+shoulder seat 0
+hip slide 0
+hip seat 0
+battery slide 0
+plug insertion before PCB 0
+cable space 0
