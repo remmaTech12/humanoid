@@ -1,6 +1,6 @@
 # Picoban 縦長基板
 
-[KiCad 基板データ](Picoban_R95.kicad_pcb) · [DRC 結果](drc.txt) · [部品配置](placement.csv)
+[KiCad 基板データ](Picoban.kicad_pcb) · [DRC 結果](drc.txt) · [部品配置](placement.csv)
 
 R97の胴体に合わせた配置検討用です。未接続130件とライブラリ照合警告71件があり、**製造・通電はできません**。
 
