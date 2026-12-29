@@ -2,8 +2,6 @@
 
 [メーカー寸法図](https://www.switchcomp.com/switches-docs/rocker-switch/RD1-1A-DC-1-B.pdf) · [製品一覧](https://www.switchcomp.com/switches/rocker-switch/RD-Series/RD) · [第29回 Light 規則 5.7](https://github.com/nishibra/ROBO-ONE_rule/blob/main/29thROBO_ONE_Light_rule_v1.md)
 
-![RD1 取付図](Picoban_RD1.png)
-
 Switch Components RD1-1A-DC-1-B（2端子、単極単投、DC 12 V・30 A）を腹部中央に固定する試作案。R95の従来GLBと組み立てPDFのスライド式は旧案。RD1用の外観は [RD1_torso.glb](RD1_torso.glb)、取付断面の確認は [RD1_fit.step](RD1_fit.step) を使う。寸法の単位は mm。GLB は m。
 
 ## 無通電の仮組み
@@ -18,8 +16,6 @@ Switch Components RD1-1A-DC-1-B（2端子、単極単投、DC 12 V・30 A）を�
 このディレクトリで CadQuery、NumPy、SciPy を用いて python rd1.py を実行する。R95の r95.py からフレーム形状を読み、部品と確認用STEPを生成する。支持面は前方 X=38、ガード先端は X=58。旧ガードから16.4前進。全身の前後寸法は旧74.9から約89.2（後端 X=-31.2）になる。
 
 フレームとパネルの共通体積はゼロ。平面に対する正面の公称余裕は4。操作部を高さ16.8、幅17、長さ27の範囲に仮定し、パネルの凸包の各面からこの範囲までの最小距離は1.41以上。形状と端子位置、ナット、操作部の輪郭は簡略化。公差を含めた実部品での保証や運動シミュレーションではない。
-
-![RD1 電源配線](Picoban_RD1_Wiring.png)
 
 ## 電源の接続案
 
