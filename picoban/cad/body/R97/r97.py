@@ -104,7 +104,6 @@ if __name__=='__main__':
   assembly.add(obj,name=n,color=cq.Color(0.68,0.76,0.81))
   print(n,obj.val().isValid(),len(obj.solids().vals()),round(obj.val().Volume()/1000,2),flush=True)
   assert obj.val().isValid() and len(obj.solids().vals())==1
-  obj.val().exportStep(str(D/(n+'.step')))
   obj.val().exportStl(str(D/(n+'.stl')),tolerance=.02,angularTolerance=.14)
   L.append(mesh(n,obj,'adc2cf'))
  assembly.export(str(D/'R97_Assembly.step'))

@@ -1,11 +1,10 @@
 import numpy as np,collections
+from r95 import D, body as v, b, across, cyl
 for k in ['Frame','Door']:
- a=np.fromfile('R95/'+k+'.stl',offset=84,dtype='3f4,(3,3)f4,u2')['f1']
+ a=np.fromfile(D/(k+'.stl'),offset=84,dtype='3f4,(3,3)f4,u2')['f1']
  p,i=np.unique(a.reshape(-1,3),axis=0,return_inverse=True);i=i.reshape(-1,3)
  ct=collections.Counter(tuple(sorted((x,y))) for t in i for x,y in zip(t,np.roll(t,1)))
  print(k,len(a),'edges',collections.Counter(ct.values()),'extents',np.ptp(p,axis=0),flush=True)
-exec(open('r95.py').read().split('body=b(')[0])
-v=cq.importers.importStep('R95/Frame.step')
 def check(k,q):
  vol=sum(o.Volume() for o in v.intersect(q).solids().vals());print(k,round(vol,6),flush=True)
 for s in [-1,1]:
