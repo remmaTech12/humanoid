@@ -13,7 +13,11 @@ def mesh(k,obj,c):
  a,f=obj.val().tessellate(.03,.13);return k,np.array([v.toTuple()for v in a]),np.array(f,'i'),c
 body=b(-1,0,-1,54,35.4,2)
 door=front(-29,0,29.5,2,35.4,63,0)
-body=body.union(b(-18.5,0,12.8,19,32.4,1.6)).union(b(23.5,0,57.25,5,35.4,7.5)).union(b(18.5,0,60,10,35.4,2)).union(b(-18.1,0,60,19.8,35.4,2))
+# Rear-open corner notch for battery leads. Stop at the inside face of the sidewall.
+shelf=b(-18.5,0,12.8,19,32.4,1.6)
+notch=b(-21,-12,12.8,16,12,5).edges('|Z and >X and >Y').fillet(2)
+shelf=shelf.cut(notch)
+body=body.union(shelf).union(b(23.5,0,57.25,5,35.4,7.5)).union(b(18.5,0,60,10,35.4,2)).union(b(-18.1,0,60,19.8,35.4,2))
 L=[]
 for s in [-1,1]:
  wall=b(-1,s*16.9,30.5,54,1.6,61)

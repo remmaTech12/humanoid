@@ -17,3 +17,14 @@ check('battery slide',b(-37,0,35,51,25,42))
 
 check('plug insertion before PCB',b(-19,0,6,53,18.2,7.5))
 check('cable space',b(-7.25,0,6,2.4,8,5))
+# Test the two leads together with the removable half of the battery connector.
+from scipy.interpolate import PchipInterpolator
+for sign in (-1,1):
+ pts=[[-18+1.6*sign,y,z] for y,z in [(-9,6),(-12,7),(-12,11),(-9,14)]]
+ a=PchipInterpolator(np.arange(4),pts)(np.linspace(0,3,155))
+ mins=[]
+ for x,y,z in a:
+  # Distances to the lower door boss, outer wall, shelf cut and case floor.
+  boss=np.hypot(max(0,y+12.8),max(0,z-5.45))
+  mins.append(min(boss,16.1+y,-13-x,-6-y,z)-1.2)
+ print('lead',sign,'estimated rear insertion clearance mm (155 samples, straight withdrawal)',round(min(mins),3))
