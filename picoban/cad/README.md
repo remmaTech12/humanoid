@@ -1,4 +1,4 @@
-# Picoban　胴体奥行92 mm
+# Picoban　胴体奥行95 mm
 
 [全身3D](picoban.glb) · [胴体・顔の造形データ](body/README.md) · [胴体・顔の組立3D](body/body_assembly.glb)
 

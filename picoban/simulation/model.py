@@ -104,7 +104,7 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
 
     for part in ("frame", "battery_door", "face_guard", "rd1_guard"):
         mesh(torso, "body/" + part)
-    box(torso, [-1, 0, 29.5], [73, 35.4, 63], 49, 2, name="trunk")
+    box(torso, [0.5, 0, 29.5], [76, 35.4, 63], 50, 2, name="trunk")
     box(torso, [3, 0, 79], [36, 35.4, 36], 10, 2, name="head")
     box(torso, [10, 0, 80], [16, 24, 24], 8, color=BLACK)
     box(torso, [18, 0, 80], [1, 18, 18], 0, color=".02 .42 .62 1")
