@@ -1,6 +1,6 @@
 # Picoban 縦長基板
 
-[KiCad 基板データ](picoban.kicad_pcb) · [DRC 結果](drc.txt) · [部品表（JLCPCB用）](bom.csv) · [部品配置（JLCPCB用）](placement.csv)
+[回路図（PDF）](schematic.pdf) · [KiCad 基板データ](picoban.kicad_pcb) · [DRC 結果](drc.txt) · [部品表（JLCPCB用）](bom.csv) · [部品配置（JLCPCB用）](placement.csv)
 
 基板に載せる部品をJLCPCBで手に入る品番にそろえ、配線し直した試作設計（基板の表示は PROTO R2）です。DRCは未接続0件、エラー0件、警告99件（ライブラリ照合96件、シルク印刷3件）です。接続は回路図と46/46のネットで一致しました。**発注前の確認が残っており、通電試験もまだです。**
 
