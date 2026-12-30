@@ -18,7 +18,7 @@ def mm(x):
     return " ".join(f"{n * 0.001:.9g}" for n in x)
 
 
-def xml(visual=True, torque=0.32, friction=0.8, battery_g=42):
+def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
     if not all(np.isfinite(x) and x > 0 for x in (torque, friction, battery_g)):
         raise ValueError("Positive finite parameters required")
     root = ET.fromstring(f"""
