@@ -1,6 +1,6 @@
 # Picoban 縦長基板
 
-[回路図（PDF）](schematic.pdf) · [KiCad プロジェクト](picoban.kicad_pro)（[回路図](picoban.kicad_sch)、[基板](picoban.kicad_pcb)） · [DRC 結果](drc.txt) · [部品表（JLCPCB用）](bom.csv) · [部品配置（JLCPCB用）](placement.csv)
+[回路図（PDF）](schematic.pdf) · [KiCad プロジェクト](picoban.kicad_pro)（[回路図](picoban.kicad_sch)、[基板](picoban.kicad_pcb)） · [DRC 結果](drc.txt) · [部品表（JLCPCB用）](jlcpcb_order/bom.csv) · [部品配置（JLCPCB用）](jlcpcb_order/placement.csv)
 
 基板に載せる部品をJLCPCBで手に入る品番にそろえ、配線し直した試作設計（基板の表示は PROTO R2）です。DRCは未接続0件、エラー0件、警告6件（標準ライブラリとの形の違い3件、シルク印刷3件）です。KiCadの回路図はERC 0件、基板との整合検査も0件です。**発注前の確認が残っており、通電試験もまだです。**
 
@@ -49,7 +49,7 @@
 
 ## JLCPCBに出すデータ
 
-[gerber_panel.zip](gerber_panel.zip)（製造）、[bom.csv](bom.csv)（部品）、[placement.csv](placement.csv)（位置と向き）の3つを使います。両面の実装は70×70 mm以上が条件なので、基板1枚に捨て板を付けて70×110 mmにしました（[panel.kicad_pcb](panel.kicad_pcb)）。捨て板は、小さな穴の列で折って外します。折るときは部品に力をかけず、残った出っ張りをやすりで削ります。基板を直したら、このデータも作り直します。
+[gerber_panel.zip](jlcpcb_order/gerber_panel.zip)（製造）、[bom.csv](jlcpcb_order/bom.csv)（部品）、[placement.csv](jlcpcb_order/placement.csv)（位置と向き）の3つを使います。3つとも [jlcpcb_order](jlcpcb_order/) に入っています。最初に gerber_panel.zip を渡し、実装の画面で bom.csv と placement.csv を渡します。両面の実装は70×70 mm以上が条件なので、基板1枚に捨て板を付けて70×110 mmにしました（[panel.kicad_pcb](panel.kicad_pcb)）。捨て板は、小さな穴の列で折って外します。折るときは部品に力をかけず、残った出っ張りをやすりで削ります。基板を直したら、このデータも作り直します。
 
 | 項目 | 選ぶ値 |
 |---|---|
