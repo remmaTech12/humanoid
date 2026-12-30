@@ -1,6 +1,6 @@
-# Picoban　胴体奥行85.5 mm
+# Picoban　胴体奥行83.8 mm
 
-[全身3D](picoban.glb) · [胴体・顔の造形データ](body/README.md) · [胴体・顔の組立3D](body/body_assembly.glb)
+[全身3D](picoban.glb) · [胴体・頭の造形データ](body/README.md) · [胴体の組立3D](body/body_assembly.glb)
 
 部品数、ねじの本数と位置、サーボID、配線、組立手順、三面図は [全身組み立てガイド（PDF）](https://github.com/remmaTech12/humanoid/blob/main/picoban/assembly/Picoban_Assembly.pdf) を参照してください。
 
@@ -8,7 +8,7 @@
 
 | 部位 | 造形データ |
 |---|---|
-| 胴体・顔 | [body](body/) の frame、face_guard、switch_guard、battery_door を各1個 |
+| 胴体・頭 | [body](body/) の frame、shoulder_bridge、head_cap、battery_door、switch_guard を各1個 |
 | 腕 | [arm](arm/) の shoulder、upper_arm、forearm を各2個（左右共通） |
 | 脚 | [leg](leg/) の foot、shin_knee、thigh、hip を各2個、servo_block と servo_spacer を各4個（すべて左右共通） |
 | 受動側 | [leg](leg/) の idle_horn、idle_cap は腕の分を含め各14個 |
@@ -31,7 +31,7 @@
 
 ## 組立時の注意点
 
-寸法は mm。機体の座標は X が前、Y が左、Z が上。STL は組立時の座標を含むため、スライサーでは個別オブジェクトとして読み込み、ベッドに接地・整列してください。腕と脚の左右共通部品は左側の組立座標です。右側にも同じSTLを使い、ミラー加工は不要です。脚の部品は向きを変えずに、shoulder、upper_arm、forearm は機体の上下軸（Z軸）まわりに180°回して右側に取り付けます。アイドル部品は配布元のローカル座標です。
+寸法は mm。機体の座標は X が前、Y が左、Z が上。胴体のSTLは、switch_guard を除いて印刷の向きにそろえてあります。ほかのSTLは組立時の座標を含むため、スライサーでは個別オブジェクトとして読み込み、ベッドに接地・整列してください。腕と脚の左右共通部品は左側の組立座標です。右側にも同じSTLを使い、ミラー加工は不要です。脚の部品は向きを変えずに、shoulder、upper_arm、forearm は機体の上下軸（Z軸）まわりに180°回して右側に取り付けます。アイドル部品は配布元のローカル座標です。
 
 XL330 は肩と肘に片側3個、脚に片側6個（胴体内の股ヨーを含む）の計18個。ケース嵌合の設計値は片側0.15 mm。サーボ、電子機器、配線、締結金具のダミーは造形用ファイルに含めていません。前腕、脚リンクのホーン締結、配線、強度と可動時の干渉は未検証です。
 
