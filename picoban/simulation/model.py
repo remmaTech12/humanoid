@@ -102,10 +102,23 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
             conaffinity="0",
         )
 
-    for part in ("frame", "battery_door", "face_guard", "switch_guard"):
-        mesh(torso, "body/" + part)
-    box(torso, [0.5, 0, 29.5], [76, 35.4, 63], 50, 2, name="trunk")
-    box(torso, [3, 0, 79], [36, 35.4, 36], 10, 2, name="head")
+    # Torso STLs are stored as they are printed. Turn and move them into place.
+    for part, shift, quat in (
+        ("frame", (-1, 0, 0), "1 0 0 0"),
+        ("shoulder_bridge", (-0.1, 0, 62), "0 1 0 0"),
+        ("head_cap", (3, 0, 97), "0 1 0 0"),
+        ("battery_door", (36.8, 0, 31.5), "1 0 -1 0"),
+        ("switch_guard", (0, 0, 0), "1 0 0 0"),
+    ):
+        mesh(torso, "body/" + part, shift, quat)
+    # Contact shapes. The printed parts below carry the mass (solid PLA).
+    box(torso, [-0.35, 0, 29.5], [74.3, 35.4, 63], 0, 2, name="trunk")
+    box(torso, [3, 0, 79], [36, 35.4, 36], 12.4, 2, name="head")
+    box(torso, [2, 0, 65], [6, 48.4, 6], 0, 2, name="head_screws")
+    box(torso, [8.5, 0, 60], [38.6, 93, 4], 24.5, 2, name="shoulder_bridge")
+    box(torso, [-5.4, 0, 25.2], [54, 80, 60], 40.4)
+    box(torso, [33, 0, 31.8], [8, 35, 66], 10.5)
+    box(torso, [-39.8, 0, 31.2], [15, 35, 63], 12.3)
     box(torso, [10, 0, 80], [16, 24, 24], 8, color=BLACK)
     box(torso, [18, 0, 80], [1, 18, 18], 0, color=".02 .42 .62 1")
     box(torso, [-2.8, 0, 49], [1.6, 30, 90], 30)
