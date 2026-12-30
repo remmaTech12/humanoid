@@ -2,7 +2,7 @@
 
 [胴体・顔の組立GLB](body_assembly.glb) · [全身GLB](../picoban.glb) · [スイッチの寸法図](https://kondo-robot.com/product/02272) · [全身部品一覧](../README.md)
 
-組立手順とねじの種類・本数は [全身組み立てガイド（PDF）](https://github.com/remmaTech12/humanoid/blob/main/picoban/assembly/Picoban_Assembly.pdf) の5・6ページと19～33ページを参照してください。電池・USBを外した状態で作業します。
+組立手順とねじの種類・本数は [全身組み立てガイド（PDF）](https://github.com/remmaTech12/humanoid/blob/main/picoban/assembly/Picoban_Assembly.pdf) の5・6ページと19～34ページを参照してください。電池・USBを外した状態で作業します。
 
 胴体は前端X=38.5、後端X=−47で奥行85.5 mm。組立GLBは下表の4部品、全身GLBは電子部品と配線の配置を含む全身です。
 

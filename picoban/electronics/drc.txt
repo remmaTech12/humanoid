@@ -1,5 +1,5 @@
 ** Drc report for picoban.kicad_pcb **
-** Created on 2026-12-30T08:21:51 **
+** Created on 2026-12-30T12:51:26 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 6 DRC violations **
@@ -16,14 +16,14 @@
     @(122.4550 mm, 120.9950 mm): Footprint J2
 [lib_footprint_mismatch]: Footprint 'VSSOP-8_2.3x2mm_P0.5mm' does not match copy in library 'Package_SO'
     Local override; warning
-    @(133.0000 mm, 64.9500 mm): Footprint U5
+    @(128.2000 mm, 65.1000 mm): Footprint U5
 [lib_footprint_mismatch]: Footprint 'VSSOP-8_2.3x2mm_P0.5mm' does not match copy in library 'Package_SO'
     Local override; warning
-    @(117.0000 mm, 64.9500 mm): Footprint U6
+    @(121.8000 mm, 65.1000 mm): Footprint U6
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(112.6000 mm, 102.5000 mm): Footprint text of J1 (-)
-    @(112.9000 mm, 103.1000 mm): Pad 1 [Net-(J1-PLUS)] of F10 on F.Cu
+    @(113.0000 mm, 102.9500 mm): Pad 1 [Net-(J1-PLUS)] of F10 on F.Cu
 
 ** Found 0 unconnected pads **
 
