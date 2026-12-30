@@ -109,7 +109,7 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
     box(torso, [10, 0, 80], [16, 24, 24], 8, color=BLACK)
     box(torso, [18, 0, 80], [1, 18, 18], 0, color=".02 .42 .62 1")
     box(torso, [-2.8, 0, 49], [1.6, 30, 90], 30)
-    box(torso, [24.7, 0, 29.9], [15, 25, 45], battery_g, name="battery")
+    box(torso, [24.7, 3.6, 23], [15, 24, 45], battery_g, name="battery")
     box(torso, [-38, 0, 29], [30, 18, 27], 15, color=BLACK)
     # Outer lip at X=-56.5. A ring of capsules leaves the switch opening empty.
     angles = np.linspace(0, 2 * np.pi, 17)
