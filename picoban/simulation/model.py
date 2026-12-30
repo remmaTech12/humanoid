@@ -102,7 +102,7 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
             conaffinity="0",
         )
 
-    for part in ("frame", "battery_door", "face_guard", "rd1_guard"):
+    for part in ("frame", "battery_door", "face_guard", "switch_guard"):
         mesh(torso, "body/" + part)
     box(torso, [0.5, 0, 29.5], [76, 35.4, 63], 50, 2, name="trunk")
     box(torso, [3, 0, 79], [36, 35.4, 36], 10, 2, name="head")
@@ -110,11 +110,10 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
     box(torso, [18, 0, 80], [1, 18, 18], 0, color=".02 .42 .62 1")
     box(torso, [-2.8, 0, 49], [1.6, 30, 90], 30)
     box(torso, [24.7, 3.6, 23], [15, 24, 45], battery_g, name="battery")
-    box(torso, [-38, 0, 29], [30, 18, 27], 15, color=BLACK)
-    # Outer lip at X=-56.5. A ring of capsules leaves the switch opening empty.
-    angles = np.linspace(0, 2 * np.pi, 17)
-    lip = np.array([[-54.5, 15 * np.cos(t), 29 + 23 * np.sin(t)] for t in angles])
-    for i, (a, b) in enumerate(itertools.pairwise(lip)):
+    box(torso, [-37, 0, 12], [15, 21, 21], 12, color=BLACK)
+    # Rear face at X=-47: capsules follow the edges of the flat switch cover.
+    corners = [(-45, y, z) for y, z in ((-14, 1.5), (14, 1.5), (14, 57.5), (-14, 57.5))]
+    for i, (a, b) in enumerate(itertools.pairwise([*corners, corners[0]])):
         ET.SubElement(
             torso,
             "geom",

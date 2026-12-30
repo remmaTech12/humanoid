@@ -1,14 +1,14 @@
-# Picoban　胴体奥行95 mm
+# Picoban　胴体奥行85.5 mm
 
 [全身3D](picoban.glb) · [胴体・顔の造形データ](body/README.md) · [胴体・顔の組立3D](body/body_assembly.glb)
 
 部品数、ねじの本数と位置、サーボID、配線、組立手順、三面図は [全身組み立てガイド（PDF）](https://github.com/remmaTech12/humanoid/blob/main/picoban/assembly/Picoban_Assembly.pdf) を参照してください。
 
-腹部にバッテリ、背面に全周ガード付き主電源スイッチを配置します。全身の奥行100.2 mmには足先が含まれます。無通電の仮組み用です。
+腹部にバッテリ、背面カバーの中に下向きの主電源スイッチを配置します。全身の奥行90.7 mmには足先が含まれます。無通電の仮組み用です。
 
 | 部位 | 造形データ |
 |---|---|
-| 胴体・顔 | [body](body/) の frame、face_guard、rd1_guard、battery_door を各1個 |
+| 胴体・顔 | [body](body/) の frame、face_guard、switch_guard、battery_door を各1個 |
 | 腕 | [arm](arm/) の shoulder、upper_arm、forearm を各2個（左右共通） |
 | 脚 | [leg](leg/) の foot、shin_knee、thigh、hip を各2個、servo_block と servo_spacer を各4個（すべて左右共通） |
 | 受動側 | [leg](leg/) の idle_horn、idle_cap は腕の分を含め各14個 |

@@ -38,7 +38,7 @@ class TestPicoban(unittest.TestCase):
             + m.geom("trunk").size[0]
             - d.geom("guard0").xpos[0]
             + m.geom("guard0").size[0],
-            0.095,
+            0.0855,
         )
         np.testing.assert_allclose(d.sensor("gyro").data, 0)
         self.assertTrue(simulate(m, "stand")["success"])
