@@ -18,7 +18,7 @@ def mm(x):
     return " ".join(f"{n * 0.001:.9g}" for n in x)
 
 
-def xml(visual=True, torque=0.32, friction=0.8, battery_g=42):
+def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
     if not all(np.isfinite(x) and x > 0 for x in (torque, friction, battery_g)):
         raise ValueError("Positive finite parameters required")
     root = ET.fromstring(f"""
@@ -102,19 +102,31 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=42):
             conaffinity="0",
         )
 
-    for part in ("frame", "battery_door", "face_guard", "rd1_guard"):
-        mesh(torso, "body/" + part)
-    box(torso, [-1, 0, 29.5], [73, 35.4, 63], 49, 2, name="trunk")
-    box(torso, [3, 0, 79], [36, 35.4, 36], 10, 2, name="head")
+    # Torso STLs are stored as they are printed. Turn and move them into place.
+    for part, shift, quat in (
+        ("frame", (-1, 0, 0), "1 0 0 0"),
+        ("shoulder_bridge", (-0.1, 0, 62), "0 1 0 0"),
+        ("head_cap", (3, 0, 97), "0 1 0 0"),
+        ("battery_door", (36.8, 0, 31.5), "1 0 -1 0"),
+        ("switch_guard", (0, 0, 0), "1 0 0 0"),
+    ):
+        mesh(torso, "body/" + part, shift, quat)
+    # Contact shapes. The printed parts below carry the mass (solid PLA).
+    box(torso, [-0.35, 0, 29.5], [74.3, 35.4, 63], 0, 2, name="trunk")
+    box(torso, [3, 0, 79], [36, 35.4, 36], 12.4, 2, name="head")
+    box(torso, [2, 0, 65], [6, 48.4, 6], 0, 2, name="head_screws")
+    box(torso, [8.5, 0, 60], [38.6, 93, 4], 24.5, 2, name="shoulder_bridge")
+    box(torso, [-5.4, 0, 25.2], [54, 80, 60], 40.4)
+    box(torso, [33, 0, 31.8], [8, 35, 66], 10.5)
+    box(torso, [-39.8, 0, 31.2], [15, 35, 63], 12.3)
     box(torso, [10, 0, 80], [16, 24, 24], 8, color=BLACK)
     box(torso, [18, 0, 80], [1, 18, 18], 0, color=".02 .42 .62 1")
     box(torso, [-2.8, 0, 49], [1.6, 30, 90], 30)
-    box(torso, [24.5, 0, 31.9], [15, 25, 42], battery_g, name="battery")
-    box(torso, [-38, 0, 29], [30, 18, 27], 15, color=BLACK)
-    # Outer lip at X=-56.5. A ring of capsules leaves the switch opening empty.
-    angles = np.linspace(0, 2 * np.pi, 17)
-    lip = np.array([[-54.5, 15 * np.cos(t), 29 + 23 * np.sin(t)] for t in angles])
-    for i, (a, b) in enumerate(itertools.pairwise(lip)):
+    box(torso, [24.7, 3.6, 23], [15, 24, 45], battery_g, name="battery")
+    box(torso, [-37, 0, 12], [15, 21, 21], 12, color=BLACK)
+    # Rear face at X=-47: capsules follow the edges of the flat switch cover.
+    corners = [(-45, y, z) for y, z in ((-14, 1.5), (14, 1.5), (14, 57.5), (-14, 57.5))]
+    for i, (a, b) in enumerate(itertools.pairwise([*corners, corners[0]])):
         ET.SubElement(
             torso,
             "geom",
@@ -199,7 +211,8 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=42):
         mesh(upper, "arm/upper_arm", shift, arm_quat)
         elbow = joint(upper, side + "_elbow", arm_id + 2, [2, y, -10.5], "y", (-80, 45))
         box(elbow, [2, y, -35], [17, 31, 47], 10, 16, 14)
-        box(elbow, [2, y, -61], [18, 21, 10], 4, 16, 14, name=side + "_hand")
+        # The tip leans inward to hold the pylon.
+        box(elbow, [2, s * 53.5, -86], [16, 14, 10], 6, 16, 14, name=side + "_hand")
         mesh(elbow, "arm/forearm", shift, arm_quat)
 
     # XML actuator ranges are radians even though compiler joint ranges are degrees.

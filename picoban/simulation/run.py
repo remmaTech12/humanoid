@@ -170,7 +170,7 @@ def main():
     )
     parser.add_argument("--friction", type=float, default=0.8)
     parser.add_argument("--torque", type=float, default=0.32)
-    parser.add_argument("--battery-g", type=float, default=42)
+    parser.add_argument("--battery-g", type=float, default=29)
     parser.add_argument("--require-success", action="store_true")
     args = parser.parse_args()
     settings = {

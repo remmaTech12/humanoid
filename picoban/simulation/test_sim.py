@@ -38,13 +38,18 @@ class TestPicoban(unittest.TestCase):
             + m.geom("trunk").size[0]
             - d.geom("guard0").xpos[0]
             + m.geom("guard0").size[0],
-            0.092,
+            0.0838,
         )
         np.testing.assert_allclose(d.sensor("gyro").data, 0)
         self.assertTrue(simulate(m, "stand")["success"])
 
     def test_walk(self):
         self.assertTrue(simulate(self.m, "walk")["success"])
+
+    def test_get_up(self):
+        for action in ("front", "back"):
+            with self.subTest(action):
+                self.assertTrue(simulate(self.m, action)["success"])
 
     def test_fallen(self):
         for action in ("front", "back"):
