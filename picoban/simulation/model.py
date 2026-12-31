@@ -113,11 +113,11 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
         mesh(torso, "body/" + part, shift, quat)
     # Contact shapes. The printed parts below carry the mass (solid PLA).
     box(torso, [-0.35, 0, 29.5], [74.3, 35.4, 63], 0, 2, name="trunk")
-    box(torso, [3, 0, 79], [36, 35.4, 36], 12.4, 2, name="head")
+    box(torso, [3, 0, 79], [36, 35.4, 36], 12.6, 2, name="head")
     box(torso, [2, 0, 65], [6, 48.4, 6], 0, 2, name="head_screws")
-    box(torso, [8.5, 0, 60], [38.6, 93, 4], 24.5, 2, name="shoulder_bridge")
-    box(torso, [-5.4, 0, 25.2], [54, 80, 60], 40.4)
-    box(torso, [33, 0, 31.8], [8, 35, 66], 10.5)
+    box(torso, [8.5, 0, 60], [38.6, 93, 4], 23, 2, name="shoulder_bridge")
+    box(torso, [-5.4, 0, 25.2], [54, 80, 60], 39.9)
+    box(torso, [33, 0, 31.8], [8, 35, 66], 10)
     box(torso, [-39.8, 0, 31.2], [15, 35, 63], 12.3)
     box(torso, [10, 0, 80], [16, 24, 24], 8, color=BLACK)
     box(torso, [18, 0, 80], [1, 18, 18], 0, color=".02 .42 .62 1")
@@ -148,7 +148,7 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
         leg_shift = [0, y - 28, 0]
         arm_quat = "1 0 0 0" if s == 1 else "0 0 0 1"
         box(torso, [7.5, y, 13], [34, 20, 26], 18, 2, color=BLACK)
-        box(torso, [9.5, s * 32.5, 41], [34, 26, 20], 18, 2, color=BLACK)
+        box(torso, [9.5, s * 32.5, 46.7], [34, 26, 20], 18, 2, color=BLACK)
         yaw = joint(torso, side + "_hip_yaw", leg_id, [0, y, 0], "z", (-55, 55))
         box(yaw, [1, y, -5], [54, 18, 8], 11, g, other)
         mesh(yaw, "leg/hip", leg_shift)
@@ -156,13 +156,13 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
         hip = joint(
             roll, side + "_hip_pitch", leg_id + 2, [12.75, y, -21.4], "y", (-100, 32)
         )
-        box(hip, [21, y, -41], [21, 32, 38], 14, g, other | 2)
+        box(hip, [21, y, -41], [21, 32, 38], 14.9, g, other | 2)
         mesh(hip, "leg/thigh", leg_shift)
         knee = joint(
             hip, side + "_knee", leg_id + 3, [30.75, y, -61.05], "y", (-30, 70)
         )
         box(knee, [30.75, y, -68.55], [20, 28, 34], 18, g, other | 2 | 16, BLACK)
-        box(knee, [22, y, -102], [23, 31, 37], 16, g, other | 2 | 16)
+        box(knee, [22, y, -102], [23, 31, 37], 17.4, g, other | 2 | 16)
         mesh(knee, "leg/shin_knee", leg_shift)
         ankle = joint(
             knee, side + "_ankle_pitch", leg_id + 4, [12.75, y, -119.05], "y", (-43, 43)
@@ -170,7 +170,7 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
         for link, z in ((roll, -28.9), (ankle, -111.55)):
             box(link, [-12.75, y, z], [26, 20, 34], 18, g, other, BLACK)
             box(link, [12.75, y, z], [20, 28, 34], 18, g, other, BLACK)
-            box(link, [0, y, z], [49, 27, 34], 12, g, other)
+            box(link, [0, y, z], [49, 27, 34], 11.7, g, other)
             for part in ("servo_block", "servo_spacer"):
                 if link is roll:
                     mesh(link, "leg/" + part, [0, y + 28, -140.45], "0 1 0 0")
@@ -183,7 +183,7 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
             foot,
             [2.25, y, -140.05],
             [62, 36, 4],
-            19,
+            15.7,
             g,
             other | 2 | 16,
             name=side + "_sole",
@@ -191,28 +191,28 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
         mesh(foot, "leg/foot", leg_shift)
 
         y = s * 67.5
-        shift = [2, s * 2, 31]
+        shift = [2, s * 2, 36.7]
         shoulder = joint(
-            torso, side + "_shoulder_pitch", arm_id, [2, 47 * s, 41], "y", (-175, 175)
+            torso, side + "_shoulder_pitch", arm_id, [2, 47 * s, 46.7], "y", (-175, 175)
         )
-        box(shoulder, [2, y, 34], [29, 22, 34], 12, 16, 12)
+        box(shoulder, [2, y, 39.7], [29, 22, 34], 12, 16, 12)
         mesh(shoulder, "arm/shoulder", shift, arm_quat)
         upper = joint(
             shoulder,
             side + "_shoulder_roll",
             arm_id + 1,
-            [2, y, 41],
+            [2, y, 46.7],
             "x",
             (-4, 135) if s == 1 else (-135, 4),
         )
-        box(upper, [2, y, 33.5], [29, 20, 34], 18, 16, 12, BLACK)
-        box(upper, [2, y, -3], [20, 26, 34], 18, 16, 14, BLACK)
-        box(upper, [2, y, 15], [26, 26, 10], 10)
+        box(upper, [2, y, 39.2], [29, 20, 34], 18, 16, 12, BLACK)
+        box(upper, [2, y, 2.7], [20, 26, 34], 18, 16, 14, BLACK)
+        box(upper, [2, y, 20.7], [26, 26, 10], 10)
         mesh(upper, "arm/upper_arm", shift, arm_quat)
-        elbow = joint(upper, side + "_elbow", arm_id + 2, [2, y, -10.5], "y", (-80, 45))
-        box(elbow, [2, y, -35], [17, 31, 47], 10, 16, 14)
+        elbow = joint(upper, side + "_elbow", arm_id + 2, [2, y, -4.8], "y", (-80, 45))
+        box(elbow, [2, y, -29.3], [17, 31, 47], 10, 16, 14)
         # The tip leans inward to hold the pylon.
-        box(elbow, [2, s * 53.5, -86], [16, 14, 10], 6, 16, 14, name=side + "_hand")
+        box(elbow, [2, s * 53.5, -80.3], [16, 14, 10], 6, 16, 14, name=side + "_hand")
         mesh(elbow, "arm/forearm", shift, arm_quat)
 
     # XML actuator ranges are radians even though compiler joint ranges are degrees.
