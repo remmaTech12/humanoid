@@ -1,6 +1,6 @@
 # Picoban　胴体奥行83.8 mm
 
-[全身3D](picoban.glb) · [胴体・頭の造形データ](body/README.md) · [胴体の組立3D](body/body_assembly.glb)
+[全身3D](picoban.glb) · [ブラウザで見る全身3D](picoban_3d.html) · [胴体・頭の造形データ](body/README.md) · [胴体の組立3D](body/body_assembly.glb)
 
 部品数、ねじの本数と位置、サーボID、配線、組立手順は [全身組み立てガイド（PDF）](https://github.com/remmaTech12/humanoid/blob/main/picoban/assembly/Picoban_Assembly.pdf) を参照してください。
 
@@ -13,7 +13,7 @@
 | 脚 | [leg](leg/) の foot、shin_knee、thigh、hip を各2個、servo_block と servo_spacer を各4個（すべて左右共通） |
 | 受動側 | [leg](leg/) の idle_horn、idle_cap は腕の分を含め各14個 |
 
-[全身3D](picoban.glb) は、3Dプリント部品、サーボ18台、ねじ、AtomS3R、最新の基板と実装部品、電池、主電源スイッチ、電池まわりの電線、サーボ用ケーブル18本を含みます。基板の部品は `smd_R4` のように部品番号、ケーブルは `cable_hip_pitch_to_knee_120mm_L` のように両端と長さを名前にしています。ケーブルは直立姿勢で部品を避けた一例で、動作中の引っ掛かりは未確認です。
+[全身3D](picoban.glb) は、3Dプリント部品、サーボ18台、ねじ、AtomS3R、最新の基板と実装部品、電池、主電源スイッチ、電池まわりの電線、サーボ用ケーブル18本を含みます。基板の部品は `smd_R4` のように部品番号、ケーブルは `cable_hip_pitch_to_knee_120mm_L` のように両端と長さを名前にしています。ケーブルは直立姿勢で部品を避けた一例で、動作中の引っ掛かりは未確認です。`picoban_3d.html` は同じモデルの閲覧用で、ダウンロードしてブラウザで開くと回して見られます。
 
 [縦長基板](../electronics/README.md)の製造用データは、詳しい人の確認が済むまで発注しないでください。
 
