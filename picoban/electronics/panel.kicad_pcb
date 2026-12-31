@@ -18655,7 +18655,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10k 0.1%"
+		(property "Value" "10k 1%"
 			(at 0 -1.43 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -24017,7 +24017,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "140k 0.1%"
+		(property "Value" "140k 1%"
 			(at 0 -1.43 180)
 			(layer "B.Fab")
 			(hide yes)
