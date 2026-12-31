@@ -156,7 +156,7 @@ def xml(visual=True, torque=0.32, friction=0.8, battery_g=29):
         hip = joint(
             roll, side + "_hip_pitch", leg_id + 2, [12.75, y, -21.4], "y", (-100, 32)
         )
-        box(hip, [21, y, -41], [21, 32, 38], 15.2, g, other | 2)
+        box(hip, [21, y, -41], [21, 32, 38], 14.9, g, other | 2)
         mesh(hip, "leg/thigh", leg_shift)
         knee = joint(
             hip, side + "_knee", leg_id + 3, [30.75, y, -61.05], "y", (-30, 70)
